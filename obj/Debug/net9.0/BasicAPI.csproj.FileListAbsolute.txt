@@ -20,6 +20,7 @@ C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.Ass
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.csproj.CoreCompileInputs.cache
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.sourcelink.json
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\rjimswa.dswa.cache.json
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
@@ -34,4 +35,3 @@ C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\refint\Basic
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.pdb
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.genruntimeconfig.cache
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\ref\BasicAPI.dll
-C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.sourcelink.json

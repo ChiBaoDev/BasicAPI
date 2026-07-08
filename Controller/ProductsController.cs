@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using BasicAPI.Models;
-
+using BasicAPI.Dtos;
 namespace BasicAPI.Controllers;
 
 [ApiController]
@@ -23,19 +23,36 @@ public class ProductsController : ControllerBase
         if (product == null)
             return NotFound();
 
-        return Ok(product);
+        var result = new ProductResponseDto
+        {
+            Name = product.Name,
+            Price = product.Price
+        };
+        return Ok(result);
+
     }
-    [HttpPost]
-    public IActionResult Create(Product product)
+   [HttpPost]
+    public IActionResult Create(ProductCreateDto dto)
     {
-        product.Id = products.Max(x => x.Id) + 1;
+        var product = new Product
+        {
+            Id = products.Max(x => x.Id) + 1,
+            Name = dto.Name,
+            Price = dto.Price,
+
+        };
 
         products.Add(product);
 
-        return CreatedAtAction(
-            nameof(GetById),
+        var response = new ProductResponseDto
+        {
+            Name = product.Name,
+            Price = product.Price,
+        };
+
+        return CreatedAtAction(nameof(GetById),
             new { id = product.Id },
-            product);
+            response);
     }
     [HttpGet]
     public IActionResult GetAll(
@@ -55,6 +72,11 @@ public class ProductsController : ControllerBase
         var result = query
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
+            .Select(p => new ProductResponseDto
+            {
+                Name = p.Name,
+                Price = p.Price,
+            })
             .ToList();
 
         return Ok(result);
