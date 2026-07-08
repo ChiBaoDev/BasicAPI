@@ -1,5 +1,8 @@
 using BasicAPI.Data;
+using BasicAPI.Repositories;
+using BasicAPI.Services;
 using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
@@ -17,9 +20,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Add repository
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 
 // Add service
 builder.Services.AddScoped<ProductService>();
+builder.Services.AddScoped<CategoryService>();
 
 // add controllers
 builder.Services.AddControllers();

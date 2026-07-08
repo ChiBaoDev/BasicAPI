@@ -1,83 +1,50 @@
 using Microsoft.AspNetCore.Mvc;
-using BasicAPI.Models;
 using BasicAPI.Dtos;
+using BasicAPI.Services;
+
 namespace BasicAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
 public class ProductsController : ControllerBase
 {
-    private static List<Product> products = new()
-    {
-        new Product { Id = 1, Name = "Laptop Dell", Price = 25000000 },
-        new Product { Id = 2, Name = "MacBook Air", Price = 30000000 },
-        new Product { Id = 3, Name = "Chuột Logitech", Price = 500000 },
-        new Product { Id = 4, Name = "Bàn phím AKKO", Price = 1200000 },
-        new Product { Id = 5, Name = "Màn hình LG", Price = 4500000 }
-    };
-    [HttpGet("{id}")]
-    public IActionResult GetById(int id)
-    {
-        var product = products.FirstOrDefault(x => x.Id == id);
+    private readonly ProductService _service;
 
-        if (product == null)
+    public ProductsController(ProductService service)
+    {
+        _service = service;
+    }
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetById(int id)
+    {
+        var result = await _service.GetByIdAsync(id);
+
+        if (result == null)
             return NotFound();
 
-        var result = new ProductResponseDto
-        {
-            Name = product.Name,
-            Price = product.Price
-        };
-        return Ok(result);
-
+            return Ok(result);
     }
-   [HttpPost]
-    public IActionResult Create(ProductCreateDto dto)
+    [HttpPost]
+    public async Task<IActionResult> Create(ProductCreateDto dto)
     {
-        var product = new Product
+        try
         {
-            Id = products.Max(x => x.Id) + 1,
-            Name = dto.Name,
-            Price = dto.Price,
+            var result = await _service.CreateAsync(dto);
 
-        };
-
-        products.Add(product);
-
-        var response = new ProductResponseDto
-        {
-            Name = product.Name,
-            Price = product.Price,
-        };
-
-        return CreatedAtAction(nameof(GetById),
-            new { id = product.Id },
-            response);
-    }
-    [HttpGet]
-    public IActionResult GetAll(
-        [FromQuery] string? search,
-        [FromQuery] int page = 1)
-    {
-        const int pageSize = 2;
-
-        var query = products.AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            query = query.Where(x =>
-                x.Name.Contains(search, StringComparison.OrdinalIgnoreCase));
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = result.Id },
+                result);
         }
-
-        var result = query
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .Select(p => new ProductResponseDto
-            {
-                Name = p.Name,
-                Price = p.Price,
-            })
-            .ToList();
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+   [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var result = await _service.GetAllAsync();
 
         return Ok(result);
     }

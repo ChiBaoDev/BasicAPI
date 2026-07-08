@@ -14,4 +14,22 @@ public class AppDbContext : DbContext
 
     // Bảng Products trong database
     public DbSet<Product> Products { get; set; }
+
+    // Bảng Categories trong database
+    public DbSet<Category> Categories { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Product>()
+            .HasIndex(x => new { x.Name, x.CategoryId })
+            .IsUnique();
+
+        modelBuilder.Entity<Product>()
+            .HasOne(x => x.Category)
+            .WithMany(x => x.Products)
+            .HasForeignKey(x => x.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
+    }
 }

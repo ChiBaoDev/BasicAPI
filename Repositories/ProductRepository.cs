@@ -15,12 +15,16 @@ public class ProductRepository : IProductRepository
 
     public async Task<List<Product>> GetAllAsync()
     {
-        return await _context.Products.ToListAsync();
+        return await _context.Products
+            .Include(x => x.Category)
+            .ToListAsync();
     }
 
     public async Task<Product?> GetByIdAsync(int id)
     {
-        return await _context.Products.FindAsync(id);
+        return await _context.Products
+            .Include(x => x.Category)
+            .FirstOrDefaultAsync(x => x.Id == id);
     }
 
     public async Task<Product> CreateAsync(Product product)
@@ -54,5 +58,15 @@ public class ProductRepository : IProductRepository
     public async Task<bool> ExistsByNameAsync(string name)
     {
         return await _context.Products.AnyAsync(x => x.Name == name);
+    }
+
+    public async Task<bool> ExistsByNameAndCategoryAsync(string name, int categoryId)
+    {
+        return await _context.Products.AnyAsync(x => x.Name == name && x.CategoryId == categoryId);
+    }
+
+    public async Task<bool> CategoryExistsAsync(int categoryId)
+    {
+        return await _context.Categories.AnyAsync(x => x.Id == categoryId);
     }
 }
