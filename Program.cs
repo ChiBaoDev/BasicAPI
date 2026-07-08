@@ -15,6 +15,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
+// Add repository
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+
+// Add service
+builder.Services.AddScoped<ProductService>();
+
 // add controllers
 builder.Services.AddControllers();
 var app = builder.Build();
