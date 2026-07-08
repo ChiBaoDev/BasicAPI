@@ -65,6 +65,14 @@ public class ProductRepository : IProductRepository
         return await _context.Products.AnyAsync(x => x.Name == name && x.CategoryId == categoryId);
     }
 
+    public async Task<bool> ExistsByNameAndCategoryExceptIdAsync(string name, int categoryId, int productId)
+    {
+        return await _context.Products.AnyAsync(x =>
+            x.Id != productId &&
+            x.Name == name &&
+            x.CategoryId == categoryId);
+    }
+
     public async Task<bool> CategoryExistsAsync(int categoryId)
     {
         return await _context.Categories.AnyAsync(x => x.Id == categoryId);

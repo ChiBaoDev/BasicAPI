@@ -54,6 +54,44 @@ public class ProductService
         return MapToResponseDto(product);
     }
 
+    public async Task<ProductResponseDto?> UpdateAsync(int id, ProductUpdateDto dto)
+    {
+        var product = await _repository.GetByIdAsync(id);
+
+        if (product == null)
+            return null;
+
+        var productName = dto.Name.Trim();
+
+        if (!await _repository.CategoryExistsAsync(dto.CategoryId))
+            throw new ArgumentException("Danh mục không tồn tại.");
+
+        if (await _repository.ExistsByNameAndCategoryExceptIdAsync(productName, dto.CategoryId, id))
+            throw new ArgumentException("Sản phẩm đã tồn tại trong danh mục này.");
+
+        product.Name = productName;
+        product.Price = dto.Price;
+        product.CategoryId = dto.CategoryId;
+
+        await _repository.UpdateAsync(product);
+
+        product = await _repository.GetByIdAsync(product.Id) ?? product;
+
+        return MapToResponseDto(product);
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var product = await _repository.GetByIdAsync(id);
+
+        if (product == null)
+            return false;
+
+        await _repository.DeleteAsync(product);
+
+        return true;
+    }
+
     private static ProductResponseDto MapToResponseDto(Product product)
     {
         return new ProductResponseDto

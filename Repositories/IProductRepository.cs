@@ -20,5 +20,7 @@ public interface IProductRepository
 
     Task<bool> ExistsByNameAndCategoryAsync(string name, int categoryId);
 
+    Task<bool> ExistsByNameAndCategoryExceptIdAsync(string name, int categoryId, int productId);
+
     Task<bool> CategoryExistsAsync(int categoryId);
 }
