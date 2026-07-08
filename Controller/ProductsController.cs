@@ -15,11 +15,6 @@ public class ProductsController : ControllerBase
         new Product { Id = 4, Name = "Bàn phím AKKO", Price = 1200000 },
         new Product { Id = 5, Name = "Màn hình LG", Price = 4500000 }
     };
-    [HttpGet]
-    public IActionResult GetAll()
-    {
-        return Ok(products);
-    }
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {
@@ -41,5 +36,27 @@ public class ProductsController : ControllerBase
             nameof(GetById),
             new { id = product.Id },
             product);
+    }
+    [HttpGet]
+    public IActionResult GetAll(
+        [FromQuery] string? search,
+        [FromQuery] int page = 1)
+    {
+        const int pageSize = 2;
+
+        var query = products.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            query = query.Where(x =>
+                x.Name.Contains(search, StringComparison.OrdinalIgnoreCase));
+        }
+
+        var result = query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToList();
+
+        return Ok(result);
     }
 }
