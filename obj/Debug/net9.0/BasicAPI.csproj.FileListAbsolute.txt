@@ -34,3 +34,4 @@ C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\refint\Basic
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.pdb
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.genruntimeconfig.cache
 C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\ref\BasicAPI.dll
+C:\Users\Bao\OneDrive\Máy tính\BasicAPI\BasicAPI\obj\Debug\net9.0\BasicAPI.sourcelink.json

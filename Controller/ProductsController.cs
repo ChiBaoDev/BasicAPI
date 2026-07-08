@@ -15,4 +15,31 @@ public class ProductsController : ControllerBase
         new Product { Id = 4, Name = "Bàn phím AKKO", Price = 1200000 },
         new Product { Id = 5, Name = "Màn hình LG", Price = 4500000 }
     };
+    [HttpGet]
+    public IActionResult GetAll()
+    {
+        return Ok(products);
+    }
+    [HttpGet("{id}")]
+    public IActionResult GetById(int id)
+    {
+        var product = products.FirstOrDefault(x => x.Id == id);
+
+        if (product == null)
+            return NotFound();
+
+        return Ok(product);
+    }
+    [HttpPost]
+    public IActionResult Create(Product product)
+    {
+        product.Id = products.Max(x => x.Id) + 1;
+
+        products.Add(product);
+
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = product.Id },
+            product);
+    }
 }
